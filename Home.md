@@ -1,1 +1,30 @@
-Welcome to the Stall wiki!
+# Stall Wiki
+
+Stall is a player shop system for Minecraft 26.3 servers. It runs as a Paper plugin and as a Fabric mod on dedicated servers. A player turns an ordinary barrel into a shop with a Stall token, stocks it, and sets up trades that other players buy with a click.
+
+Shops are real blocks with real stock. What a shop sells is whatever sits in its barrel, and payments go into the same barrel. Nothing is installed on the client: players on an unmodified 26.3 client can use every part of Stall.
+
+## Pages
+
+- [Installation](Installation)
+- [Running a shop](Running-a-Shop)
+- [Buying from a shop](Buying)
+- [Commands and permissions](Commands-and-Permissions)
+- [Administration](Administration): limits, data files, paused shops, moving between Paper and Fabric
+- [Compatibility and FAQ](Compatibility-and-FAQ)
+
+## Quick start
+
+1. Run `/stall token` to get a Stall token.
+2. Right-click a barrel with the token. The barrel becomes your shop.
+3. Right-click it to put your stock inside.
+4. Sneak and right-click it with empty hands to open the offer editor, then click items from your inventory into an offer.
+5. Other players right-click your shop to buy.
+
+## Links
+
+- [Stall on GitHub](https://github.com/castledking/Stall)
+- [Downloads](https://github.com/castledking/Stall/releases)
+- [Report an issue](https://github.com/castledking/Stall/issues)
+- [Discord](https://discord.com/invite/pCKdCX6nYr)
+- [CASTLED CODEX](https://castled.codes)

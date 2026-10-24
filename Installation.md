@@ -1,0 +1,42 @@
+# Installation
+
+Stall supports Minecraft 26.3 only for now. It is installed on the server; players don't install anything.
+
+Download Stall from [Modrinth](https://modrinth.com/mod/Stall) or the [GitHub releases](https://github.com/castledking/Stall/releases). There is one jar per platform:
+
+| Jar | Platform | Requirements |
+| --- | --- | --- |
+| `Stall-Paper-<version>.jar` | Paper or Purpur 26.3 | Java 25 |
+| `Stall-Fabric-<version>.jar` | Fabric dedicated server, 26.3 | Java 25, Fabric Loader 0.19.3 or newer, [Fabric API](https://modrinth.com/mod/fabric-api) for 26.3 |
+
+## Paper
+
+1. Put `Stall-Paper-<version>.jar` in the server's `plugins` folder.
+2. Restart the server.
+
+Stall uses Paper's API, so it doesn't run on Spigot or CraftBukkit. Folia isn't supported yet.
+
+## Fabric
+
+1. Install Fabric Loader 0.19.3 or newer on the server.
+2. Put Fabric API for 26.3 and `Stall-Fabric-<version>.jar` in the server's `mods` folder.
+3. Restart the server.
+
+Stall is built and tested for dedicated servers.
+
+## Permissions plugin
+
+[LuckPerms](https://luckperms.net) is optional on both platforms, and permissions are written the same way on each, for example `stall.limit.5`. Without a permissions plugin or mod, everyone can trade and own 3 shops, and operators can manage every shop. See [Commands and permissions](Commands-and-Permissions).
+
+## Where shops are saved
+
+Stall saves everything inside the world's own folder, so a world backup includes its shops:
+
+```
+<world>/stall/
+  shops/<shop id>.json   one file per shop: its owner, location and offers
+  shops/_broken/         files that couldn't be loaded, moved aside instead of deleted
+  returns.json           tokens waiting for /stall reclaim
+```
+
+Paper and Fabric read and write the same files. See [Administration](Administration) for moving a world between them.
