@@ -1,6 +1,6 @@
 # Stall Wiki
 
-Stall is a player shop system for Minecraft 26.3 servers. It runs as a plugin on Spigot, Paper and Purpur, and as a Fabric mod on dedicated servers. A player turns an ordinary barrel into a shop with a Stall token, stocks it, and sets up trades that other players buy with a click.
+Stall is a player shop system for Minecraft 26.3 servers. It runs as a plugin on Spigot, Paper, Purpur and Folia, and as a Fabric mod on dedicated servers. A player turns an ordinary barrel into a shop with a Stall token, stocks it, and sets up trades that other players buy with a click.
 
 Shops are real blocks with real stock. What a shop sells is whatever sits in its barrel, and payments go into the same barrel. Nothing is installed on the client: players on an unmodified 26.3 client can use every part of Stall.
 

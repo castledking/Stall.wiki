@@ -4,10 +4,10 @@
 
 Minecraft 26.3 only for now, on:
 
-- Spigot, Paper and Purpur 26.3.
+- Spigot, Paper, Purpur and Folia 26.3.
 - Fabric dedicated servers, with Fabric Loader 0.19.3 or newer and Fabric API for 26.3.
 
-The same plugin jar runs on Spigot, Paper and Purpur 26.3. Folia is not supported.
+The same plugin jar runs on Spigot, Paper, Purpur and Folia 26.3. Folia support uses the same jar, with region and entity schedulers.
 
 ## Do players need to install anything?
 
@@ -23,7 +23,7 @@ No. Hoppers and hopper minecarts can't pull items out of a shop. They can still 
 
 ## Can a shop be blown up?
 
-Not protected yet. Explosions are handled in a coming version. Until then, keep shops away from creepers and TNT: an explosion destroys the barrel like any other, and the shop's token is lost.
+No. Explosions leave shop barrels and their contents intact. Nearby blocks are affected normally; the entire explosion is not cancelled.
 
 ## Can I use a chest?
 

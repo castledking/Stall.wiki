@@ -22,8 +22,9 @@ Removing a shop gives its token back:
 | How the shop was removed | Where the token goes |
 | --- | --- |
 | Its owner broke the barrel | Dropped where the barrel was, with the barrel's contents. |
-| Any other way, owner online | Into the owner's inventory. If someone else removed the shop, the owner is told. |
-| Any other way, owner offline | Saved for the owner. They're told when they join and collect it with `/stall reclaim`. |
+| Removed by the owner or an operator, owner online | Into the owner's inventory. If someone else removed the shop, the owner is told. |
+| Removed by an operator, owner offline | Saved for the owner. They're told when they join and collect it with `/stall reclaim`. |
+| Its container disappeared or carries another shop's marker | Saved for `/stall reclaim`, whether the owner is online or offline. |
 | The shop was made in creative mode | No token, because none was used. |
 
 Tokens waiting for `/stall reclaim` are kept in `<world>/stall/returns.json`.
@@ -36,7 +37,7 @@ When a shop is made, its barrel is marked with the shop's id. A shop only trades
 - Hoppers are still kept out.
 - Its owner, or an operator, sneaks and right-clicks it with empty hands to start it again. This goes through claim protection, so a player who has lost access to the spot can't restart a shop there.
 
-A shop whose barrel is gone altogether stays listed until it's removed with `/stall remove`. Cleaning these up automatically is planned.
+If a loaded shop's barrel is gone, or its marker belongs to a different shop, Stall removes the old record and queues its consumed token for `/stall reclaim`. This runs on chunk load, interaction and a sweep every ten seconds. Unloaded chunks and missing worlds are left alone. An unmarked replacement barrel stays paused and can still be reactivated.
 
 ## Data files
 
@@ -44,9 +45,11 @@ A shop whose barrel is gone altogether stays listed until it's removed with `/st
 <world>/stall/
   shops/<shop id>.json   one file per shop: its owner, location and offers
   shops/_broken/         files that couldn't be loaded, moved aside instead of deleted
+  shops/_orphaned/       removed shop records kept for recovery
   returns.json           tokens waiting for /stall reclaim
 ```
 
+- `returns.json` also remembers which orphaned shop IDs were refunded, even after their tokens were claimed. This prevents a leftover shop file from generating a second refund after a crash.
 - Files are written in the background, and each write replaces the old file in one step, so a crash mid-save never leaves a half-written shop.
 - A file Stall can't read is moved to `shops/_broken/` and logged, instead of being deleted. The shop is skipped until the file is fixed and moved back.
 - A file written by a newer version of Stall is left alone, neither loaded nor overwritten, so downgrading doesn't destroy anything.
@@ -58,4 +61,4 @@ Back up the world and you've backed up its shops. Restoring a backup restores th
 
 Spigot, Paper and Fabric use the same shop files, and items are saved in the same format on all three, so a world's shops and offers carry across. Item data from older Minecraft versions is upgraded on load.
 
-The marks on the barrels don't carry across: each platform keeps its own and drops the other's. After a move, every shop loads paused. Each owner, or an operator, sneaks and right-clicks each shop with empty hands to start it again.
+Spigot, Paper, Purpur and Folia share their barrel marks. Moving between those servers preserves the marks. Fabric uses its own marks, so a move between Fabric and any of those servers drops the other's marks. After a move, every shop loads paused. Each owner, or an operator, sneaks and right-clicks each shop with empty hands to start it again.

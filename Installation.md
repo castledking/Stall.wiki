@@ -6,15 +6,15 @@ Download Stall from [Modrinth](https://modrinth.com/mod/Stall) or the [GitHub re
 
 | Jar | Platform | Requirements |
 | --- | --- | --- |
-| `Stall-Paper-<version>.jar` | Spigot, Paper or Purpur 26.3 | Java 25 |
+| `Stall-Paper-<version>.jar` | Spigot, Paper, Purpur or Folia 26.3 | Java 25 |
 | `Stall-Fabric-<version>.jar` | Fabric dedicated server, 26.3 | Java 25, Fabric Loader 0.19.3 or newer, [Fabric API](https://modrinth.com/mod/fabric-api) for 26.3 |
 
-## Spigot, Paper and Purpur
+## Spigot, Paper, Purpur and Folia
 
 1. Put `Stall-Paper-<version>.jar` in the server's `plugins` folder.
 2. Restart the server.
 
-Use `Stall-Paper-<version>.jar` on all three server platforms. The filename is kept for existing downloads and automation. Folia is not supported.
+Use `Stall-Paper-<version>.jar` on all four server platforms. The filename is kept for existing downloads and automation. Folia 26.3 build 5 was used for server verification.
 
 ## Fabric
 
@@ -36,6 +36,7 @@ Stall saves everything inside the world's own folder, so a world backup includes
 <world>/stall/
   shops/<shop id>.json   one file per shop: its owner, location and offers
   shops/_broken/         files that couldn't be loaded, moved aside instead of deleted
+  shops/_orphaned/       removed shop records kept for recovery
   returns.json           tokens waiting for /stall reclaim
 ```
 

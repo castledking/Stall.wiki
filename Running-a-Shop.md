@@ -68,4 +68,4 @@ Every shop's barrel carries the shop's id. If the barrel at a shop's spot doesn'
 
 Other players can't break your shop or open its barrel. Operators with `stall.admin` can edit, break and remove any shop, but they open it as buyers do.
 
-Explosions aren't blocked yet. Keep shops away from creepers and TNT for now: a shop destroyed by an explosion loses its token.
+Explosions cannot destroy a shop barrel or its stock. Nearby blocks are affected normally.
