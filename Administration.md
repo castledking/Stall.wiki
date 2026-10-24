@@ -56,6 +56,6 @@ Back up the world and you've backed up its shops. Restoring a backup restores th
 
 ## Moving a world between Paper and Fabric
 
-Paper and Fabric use the same shop files, and items are saved in the same format on both, so a world's shops and offers carry across. Item data from older Minecraft versions is upgraded on load.
+Spigot, Paper and Fabric use the same shop files, and items are saved in the same format on all three, so a world's shops and offers carry across. Item data from older Minecraft versions is upgraded on load.
 
 The marks on the barrels don't carry across: each platform keeps its own and drops the other's. After a move, every shop loads paused. Each owner, or an operator, sneaks and right-clicks each shop with empty hands to start it again.

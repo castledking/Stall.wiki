@@ -6,15 +6,15 @@ Download Stall from [Modrinth](https://modrinth.com/mod/Stall) or the [GitHub re
 
 | Jar | Platform | Requirements |
 | --- | --- | --- |
-| `Stall-Paper-<version>.jar` | Paper or Purpur 26.3 | Java 25 |
+| `Stall-Paper-<version>.jar` | Spigot, Paper or Purpur 26.3 | Java 25 |
 | `Stall-Fabric-<version>.jar` | Fabric dedicated server, 26.3 | Java 25, Fabric Loader 0.19.3 or newer, [Fabric API](https://modrinth.com/mod/fabric-api) for 26.3 |
 
-## Paper
+## Spigot, Paper and Purpur
 
 1. Put `Stall-Paper-<version>.jar` in the server's `plugins` folder.
 2. Restart the server.
 
-Stall uses Paper's API, so it doesn't run on Spigot or CraftBukkit. Folia isn't supported yet.
+Use `Stall-Paper-<version>.jar` on all three server platforms. The filename is kept for existing downloads and automation. Folia is not supported.
 
 ## Fabric
 
@@ -39,4 +39,4 @@ Stall saves everything inside the world's own folder, so a world backup includes
   returns.json           tokens waiting for /stall reclaim
 ```
 
-Paper and Fabric read and write the same files. See [Administration](Administration) for moving a world between them.
+Spigot, Paper and Fabric read and write the same files. See [Administration](Administration) for moving a world between them.

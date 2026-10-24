@@ -4,10 +4,10 @@
 
 Minecraft 26.3 only for now, on:
 
-- Paper and Purpur 26.3.
+- Spigot, Paper and Purpur 26.3.
 - Fabric dedicated servers, with Fabric Loader 0.19.3 or newer and Fabric API for 26.3.
 
-Stall uses Paper's API, so it doesn't run on Spigot or CraftBukkit. Folia isn't supported yet.
+The same plugin jar runs on Spigot, Paper and Purpur 26.3. Folia is not supported.
 
 ## Do players need to install anything?
 
