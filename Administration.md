@@ -21,7 +21,7 @@ Removing a shop gives its token back:
 
 | How the shop was removed | Where the token goes |
 | --- | --- |
-| Its owner broke the barrel | Dropped where the barrel was, with the barrel's contents. |
+| Its owner broke the container | Dropped where it was broken, with the container's contents. |
 | Removed by the owner or an operator, owner online | Into the owner's inventory. If someone else removed the shop, the owner is told. |
 | Removed by an operator, owner offline | Saved for the owner. They're told when they join and collect it with `/stall reclaim`. |
 | Its container disappeared or carries another shop's marker | Saved for `/stall reclaim`, whether the owner is online or offline. |
@@ -31,13 +31,13 @@ Tokens waiting for `/stall reclaim` are kept in `<world>/stall/returns.json`.
 
 ## Paused shops
 
-When a shop is made, its barrel is marked with the shop's id. A shop only trades while the barrel at its spot carries that mark. If it doesn't, for example because the barrel was replaced by another plugin, a world edit or a command, the shop pauses instead of selling whatever is in the new barrel:
+When a shop is made, its container is marked with the shop's id; a double chest carries the mark on the half at the shop's location. A shop only trades while the container at its spot carries that mark. If it doesn't, for example because the container was replaced by another plugin, a world edit or a command, the shop pauses instead of selling whatever is in the new one:
 
-- Buyers are told the shop is paused, and the barrel stays shut to them.
+- Buyers are told the shop is paused, and the container stays shut to them.
 - Hoppers are still kept out.
 - Its owner, or an operator, sneaks and right-clicks it with empty hands to start it again. This goes through claim protection, so a player who has lost access to the spot can't restart a shop there.
 
-If a loaded shop's barrel is gone, or its marker belongs to a different shop, Stall removes the old record and queues its consumed token for `/stall reclaim`. This runs on chunk load, interaction and a sweep every ten seconds. Unloaded chunks and missing worlds are left alone. An unmarked replacement barrel stays paused and can still be reactivated.
+If a loaded shop's container is gone, or its marker belongs to a different shop, Stall removes the old record and queues its consumed token for `/stall reclaim`. This runs on chunk load, interaction and a sweep every ten seconds. Unloaded chunks and missing worlds are left alone. An unmarked replacement container stays paused and can still be reactivated, even if it's a different kind: a barrel shop replaced by a chest becomes a chest shop.
 
 ## Data files
 
@@ -55,10 +55,21 @@ If a loaded shop's barrel is gone, or its marker belongs to a different shop, St
 - A file written by a newer version of Stall is left alone, neither loaded nor overwritten, so downgrading doesn't destroy anything.
 - An offer whose items can't be loaded, for example an item from a mod that was removed, is kept in the file rather than dropped. The rest of the shop loads normally.
 
-Back up the world and you've backed up its shops. Restoring a backup restores the shops and their barrels together.
+Back up the world and you've backed up its shops. Restoring a backup restores the shops and their containers together.
+
+## Large barrels
+
+A large barrel's 27 extra slots are saved on the barrel itself, as block data written with the chunk, not in a Stall file. A world backup or rollback includes both the barrel's own contents and its extra slots. Spigot/Paper writes owner-menu changes back within a tick, and also on trades, view close and chunk unload. A crash still follows the server's normal save timing; Stall does not make player inventories and world saves one durable transaction.
+
+Vanilla doesn't know about them, which has some consequences:
+
+- Hoppers and comparators only see the barrel's own 27 slots.
+- `/stall remove` refuses a large barrel whose extra slots hold anything, because an ordinary barrel can't keep them. Empty them first, or break the barrel, which drops them like the rest of its contents.
+- Replacing the barrel with a command or a world editor deletes its extra slots, just as it deletes the barrel's own items.
+- **Empty large barrels' extra slots before removing Stall from a server, or moving the world between Fabric and Spigot/Paper.** Without Stall, nothing can open them; Spigot and Paper keep them if Stall comes back, but Fabric and Spigot/Paper each store block data their own way, so a move between them loses them.
 
 ## Moving a world between Paper and Fabric
 
 Spigot, Paper and Fabric use the same shop files, and items are saved in the same format on all three, so a world's shops and offers carry across. Item data from older Minecraft versions is upgraded on load.
 
-Spigot, Paper, Purpur and Folia share their barrel marks. Moving between those servers preserves the marks. Fabric uses its own marks, so a move between Fabric and any of those servers drops the other's marks. After a move, every shop loads paused. Each owner, or an operator, sneaks and right-clicks each shop with empty hands to start it again.
+Spigot, Paper, Purpur and Folia share their container marks. Moving between those servers preserves the marks. Fabric uses its own marks, so a move between Fabric and any of those servers drops the other's marks. After a move, every shop loads paused. Each owner, or an operator, sneaks and right-clicks each shop with empty hands to start it again.

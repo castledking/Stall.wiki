@@ -1,8 +1,8 @@
 # Buying from a shop
 
-Right-click someone's shop to see its offers. You never reach the barrel itself; you trade through the menu.
+Right-click someone's shop, or either half of a double chest shop, to see its offers. You never reach the container itself; you trade through the menu.
 
-Each row is one offer. On the left is what you pay, on the right what you get, and between them the offer's status:
+Each row is one offer. On the left is what you pay, up to two items; then the offer's status; then what you get, up to three items:
 
 | Status | Meaning |
 | --- | --- |
@@ -10,7 +10,7 @@ Each row is one offer. On the left is what you pay, on the right what you get, a
 | Out of stock | The shop doesn't have enough of what it gives. Hover to see what's missing. |
 | You can't afford this | You don't have everything the offer asks for. Hover to see what you still need. |
 | Your inventory is full | What you'd get won't fit in your inventory. |
-| This shop is full | Your payment won't fit in the shop's barrel. |
+| This shop is full | Your payment won't fit in the shop's container. |
 
 Click **Buy** at the end of a row to trade once. Each click is one trade.
 

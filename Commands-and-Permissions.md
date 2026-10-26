@@ -19,10 +19,11 @@
 | Permission | Default | What it allows |
 | --- | --- | --- |
 | `stall.use` | everyone | Open shops and buy from them. |
-| `stall.create` | everyone | Turn a barrel into a shop with a token. |
+| `stall.create` | everyone | Turn a barrel or chest into a shop with a token. |
 | `stall.token` | everyone | Use `/stall token`. |
 | `stall.limit.<n>` | none | Own up to `n` shops, from 0 to 100. The highest tier you have wins. |
 | `stall.limit.unlimited` | operators | Own any number of shops. |
+| `stall.barrel.large` | none | Barrel shops hold 54 slots of stock instead of 27. See [Large barrels](Running-a-Shop#large-barrels). |
 | `stall.admin` | operators | Edit, break and remove any shop, list anyone's shops, and use `/stall admin`. |
 
 Players with no `stall.limit` tier can own 3 shops. On Fabric, "operators" means permission level 2 or higher.
@@ -44,6 +45,16 @@ To stop tokens being free, take `stall.token` away and hand tokens out with `/st
 ```
 /lp group default permission set stall.token false
 ```
+
+## Large barrels as a perk
+
+`stall.barrel.large` is off for everyone, operators included, so it can be handed out like a rank perk:
+
+```
+/lp group vip permission set stall.barrel.large true
+```
+
+A player's existing barrel shops grow the next time they open them. Taking the permission away doesn't shrink a large barrel back, so nothing in its extra slots is ever stranded.
 
 ## Fabric
 
