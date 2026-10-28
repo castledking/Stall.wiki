@@ -21,6 +21,11 @@ Shops are real blocks with real stock. What a shop sells is whatever sits in its
 4. Sneak and right-click it with empty hands to open the offer editor, then click items from your inventory into an offer.
 5. Other players right-click your shop to buy.
 
+
+## Showcase
+
+![Stall Demo](https://castled.codes/assets/stall-showcase.gif)
+
 ## Links
 
 - [Stall on GitHub](https://github.com/castledking/Stall)
