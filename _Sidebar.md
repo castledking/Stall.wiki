@@ -17,6 +17,7 @@
 
 **Admin**
 - [Administration](Administration)
+- [Configuration and messages](Administration#configuration-and-messages)
 - [Paused shops](Administration#paused-shops)
 - [Data files](Administration#data-files)
 - [Large barrel storage](Administration#large-barrels)

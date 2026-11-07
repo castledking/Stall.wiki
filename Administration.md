@@ -8,8 +8,34 @@ Players with `stall.admin` (operators by default) can manage every shop:
 - Break any shop, or look at it and run `/stall remove`. Its token goes back to its owner.
 - `/stall list <player>` lists a player's shops.
 - `/stall admin give <player> [amount]` hands out tokens.
+- `/stall admin reload` reloads `config.yml` and `lang.yml`.
 
 A plain right-click still opens someone else's shop as a buyer, so operators don't reach a shop's stock by accident.
+
+## Configuration and messages
+
+Stall creates `config.yml` and `lang.yml` on startup (`plugins/Stall/` on Spigot, Paper, Purpur and Folia; `config/stall/` on Fabric). Run `/stall admin reload` after editing either file to apply changes live.
+
+When Stall updates and adds new settings or message keys, its version manager (`config-version`) automatically merges your existing values into the new template on startup or reload, runs any key migrations, and saves the previous file alongside it as `config.yml.bak` or `lang.yml.bak`.
+
+### `config.yml`
+
+- **`shops.default-limit`** (`3`) and **`shops.max-limit-tier`** (`100`): how many shops a player can own without a `stall.limit.<n>` permission, and the highest `stall.limit.<n>` tier checked.
+- **`shops.max-offers`** (`6`): maximum offers per shop (1 to 6, one menu row per offer).
+- **`shops.offer-remove-cooldown-ticks`** (`15`): minimum ticks between the first and second `Q` press when removing an offer in the owner menu (`15` = 0.75s, preventing held-key deletes). Set to `0` for instant confirmation on the second `Q` press while keeping the two-press confirm flow.
+- **`shops.containers.*`**: enable or disable `barrels`, `chests`, `trapped-chests`, `double-chests` and `large-barrels`.
+- **`shops.disabled-worlds`**: list of worlds where new shops cannot be created (by world name or dimension id, such as `world`, `world_the_end` or `minecraft:the_end`). Existing shops in those worlds keep working.
+- **`protection.*`**: toggles for `explosions`, `hopper-extract` and `hopper-insert`.
+- **`trades.*`**: `buy-cooldown-ticks` (`4`), `notify-owner` (`false`, tells online shop owners in chat when someone buys from their shop) and `menu-refresh-ticks` (`20`).
+- **`tokens.*`**: `max-per-command` (`64`), `consume-in-creative` (`false`) and `glint` (`true`).
+
+### `lang.yml`
+
+Every chat message, command output, trade failure notice, token name and lore, container word, and menu title, button and lore line lives in `lang.yml`:
+
+- Use `&` codes (`&a`, `&c`, `&6`, `&7`, `&e`, `&f`, `&l`, `&o`, `&r`) or hex colors (`&#RRGGBB`).
+- Set `prefix` to put a tag in front of every chat message (for example `"&6[Stall] &r"`).
+- Set any chat message to `""` to silence it completely.
 
 ## Shop limits
 

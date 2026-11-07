@@ -2,12 +2,12 @@
 
 ## Which versions and platforms?
 
-Minecraft 26.3 only for now, on:
+Minecraft 26.1.2, 26.2 and 26.3 on:
 
-- Spigot, Paper, Purpur and Folia 26.3.
-- Fabric dedicated servers, with Fabric Loader 0.19.3 or newer and Fabric API for 26.3.
+- Spigot, Paper, Purpur and Folia (26.1, 26.2 and 26.3).
+- Fabric dedicated servers, with Fabric Loader 0.19.3 or newer and Fabric API.
 
-The same plugin jar runs on Spigot, Paper, Purpur and Folia 26.3. Folia support uses the same jar, with region and entity schedulers.
+The same plugin jar runs on Spigot, Paper, Purpur and Folia. Folia support uses the same jar, with region and entity schedulers.
 
 ## Do players need to install anything?
 

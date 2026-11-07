@@ -1,13 +1,13 @@
 # Installation
 
-Stall supports Minecraft 26.3 only for now. It is installed on the server; players don't install anything.
+Stall supports Minecraft 26.1.2, 26.2 and 26.3. It is installed on the server; players don't install anything.
 
 Download Stall from [Modrinth](https://modrinth.com/mod/Stall) or the [GitHub releases](https://github.com/castledking/Stall/releases). There is one jar per platform:
 
 | Jar | Platform | Requirements |
 | --- | --- | --- |
-| `Stall-Paper-<version>.jar` | Spigot, Paper, Purpur or Folia 26.3 | Java 25 |
-| `Stall-Fabric-<version>.jar` | Fabric dedicated server, 26.3 | Java 25, Fabric Loader 0.19.3 or newer, [Fabric API](https://modrinth.com/mod/fabric-api) for 26.3 |
+| `Stall-Paper-<version>.jar` | Spigot, Paper, Purpur or Folia (26.1, 26.2, 26.3) | Java 25 |
+| `Stall-Fabric-<version>.jar` | Fabric dedicated server (26.1.2, 26.2, 26.3) | Java 25, Fabric Loader 0.19.3 or newer, [Fabric API](https://modrinth.com/mod/fabric-api) |
 
 ## Spigot, Paper, Purpur and Folia
 
@@ -27,6 +27,10 @@ Stall is built and tested for dedicated servers.
 ## Permissions plugin
 
 [LuckPerms](https://luckperms.net) is optional on both platforms, and permissions are written the same way on each, for example `stall.limit.5`. Without a permissions plugin or mod, everyone can trade and own 3 shops, and operators can manage every shop. See [Commands and permissions](Commands-and-Permissions).
+
+## Configuration and messages
+
+Stall creates `config.yml` and `lang.yml` on first startup (`plugins/Stall/` on Spigot, Paper, Purpur and Folia; `config/stall/` on Fabric). Edit them and run `/stall admin reload` to apply changes live. See [Administration](Administration#configuration-and-messages).
 
 ## Where shops are saved
 

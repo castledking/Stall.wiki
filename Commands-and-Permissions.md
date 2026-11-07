@@ -13,6 +13,7 @@
 | `/stall reclaim` | Collect tokens from shops removed while you were offline. | |
 | `/stall preview` | Toggle seeing your own shops the way buyers do. | |
 | `/stall admin give <player> [amount]` | Give a player Stall tokens. | `stall.admin` |
+| `/stall admin reload` | Reload `config.yml` and `lang.yml`. | `stall.admin` |
 
 ## Permissions
 
@@ -26,7 +27,7 @@
 | `stall.barrel.large` | none | Barrel shops hold 54 slots of stock instead of 27. See [Large barrels](Running-a-Shop#large-barrels). |
 | `stall.admin` | operators | Edit, break and remove any shop, list anyone's shops, and use `/stall admin`. |
 
-Players with no `stall.limit` tier can own 3 shops. On Fabric, "operators" means permission level 2 or higher.
+Players with no `stall.limit` tier can own 3 shops by default (configurable via `shops.default-limit` in `config.yml`, with `shops.max-limit-tier` controlling the highest tier checked). On Fabric, "operators" means permission level 2 or higher.
 
 ## Shop limits with LuckPerms
 

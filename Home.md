@@ -10,7 +10,7 @@ Shops are real blocks with real stock. What a shop sells is whatever sits in its
 - [Running a shop](Running-a-Shop)
 - [Buying from a shop](Buying)
 - [Commands and permissions](Commands-and-Permissions)
-- [Administration](Administration): limits, data files, paused shops, moving between Paper and Fabric
+- [Administration](Administration): configuration, limits, data files, paused shops, moving between Paper and Fabric
 - [Compatibility and FAQ](Compatibility-and-FAQ)
 
 ## Quick start
