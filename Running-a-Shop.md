@@ -6,7 +6,7 @@ A Stall token is a piece of paper named **Stall Token**. Get one with `/stall to
 
 ## Make a shop
 
-Right-click a barrel, chest or trapped chest with the token. It becomes your shop and the token is used up. In creative mode it isn't used up.
+Right-click a barrel, chest, trapped chest or shulker box with the token. It becomes your shop and the token is used up. In creative mode it isn't used up.
 
 - You can only make a shop where you could open the container anyway, so claims from GriefPrevention and other protection plugins and mods decide where shops can go.
 - Each player can own a limited number of shops, 3 unless the server says otherwise. `/stall list` shows your shops and your limit.
@@ -18,11 +18,19 @@ A double chest is one shop with 54 slots of stock. Use the token on either half 
 
 Only you, or an operator, can join a chest onto your chest shop. Other players must place a separate chest. Fabric keeps it single automatically; Spigot/Paper refuses a joining placement, so sneak while placing it to keep it separate.
 
-### Large barrels
+### Custom blocks and furniture models
 
-If you have the `stall.barrel.large` permission, your barrel shops hold 54 slots of stock instead of 27. Right-clicking one opens a 54-slot view: the barrel's own 27 slots on top, and 27 extra slots below. Buyers' trades use all of them.
+Servers running **CraftEngine**, **Nexo**, or **Oraxen** can configure custom decorative models (such as market stalls, display pedestals, or custom shop counters) as shop containers in `config.yml` under `shops.custom-blocks`.
 
-Shops you made before getting the permission grow the next time you open them, and a large barrel stays large even if you lose the permission, so nothing in its extra slots is ever stranded. The extra slots are saved on the barrel itself, so a world backup keeps them together with the barrel.
+Each custom block model can specify its own stock size (from 9 up to 54 slots) and custom inventory title. When created, clicking the custom model with a Stall token transforms it into a functioning player shop just like a vanilla container.
+
+### Large barrels and shulker boxes
+
+If you have the `stall.barrel.large` or `stall.shulker.large` permission, your barrel or shulker box shops hold 54 slots of stock instead of 27. Right-clicking one opens a 54-slot view: the container's own 27 slots on top, and 27 extra slots below. Buyers' trades use all of them.
+
+Shops you made before getting the permission grow the next time you open them, and large containers stay large even if you lose the permission, so nothing in their extra slots is ever stranded. The extra slots are saved on the block itself, so a world backup keeps them together with the shop.
+
+Breaking a shulker box shop drops all of its stock onto the ground (including extra slots if large), returns the Stall token, and drops an empty shulker box so items are never hidden away inside an inventory-carried shop.
 
 ## Stock it
 
@@ -67,8 +75,8 @@ Item data counts. An enchanted, renamed or damaged item is a different item from
 
 There are two ways to take a shop down, and either way you get its token back to use again:
 
-- **Break the barrel or chest.** The token drops with its contents, a large barrel's extra slots included. Breaking either half of a double chest removes the shop.
-- **Look at it and run `/stall remove`.** The container stays where it is, with its contents, as an ordinary one. The token goes into your inventory. A large barrel must have its extra slots emptied first, because an ordinary barrel can't hold them; breaking it drops them instead.
+- **Break the barrel, chest or shulker box.** The token drops with its contents, extra slots included. Breaking either half of a double chest removes the shop.
+- **Look at it and run `/stall remove`.** The container stays where it is, with its contents, as an ordinary one. The token goes into your inventory. A large barrel or large shulker box must have its extra slots emptied first, because an ordinary single container can't hold them; breaking it drops them instead.
 
 If an operator removes your shop while you're offline, the token waits for you. You're told when you join; collect it with `/stall reclaim`. A shop made in creative mode gives no token back, because it never used one.
 

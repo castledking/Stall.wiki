@@ -8,6 +8,8 @@ Players with `stall.admin` (operators by default) can manage every shop:
 - Break any shop, or look at it and run `/stall remove`. Its token goes back to its owner.
 - `/stall list <player>` lists a player's shops.
 - `/stall admin give <player> [amount]` hands out tokens.
+- `/stall admin max <limit|offers> <set|add|take> <player> <amount>` manages player shop limits or maximum offer overrides.
+- `/stall admin max <limit|offers> reset <player>` clears custom overrides and falls back to permissions/defaults.
 - `/stall admin reload` reloads `config.yml` and `lang.yml`.
 
 A plain right-click still opens someone else's shop as a buyer, so operators don't reach a shop's stock by accident.
@@ -23,11 +25,14 @@ When Stall updates and adds new settings or message keys, its version manager (`
 - **`shops.default-limit`** (`3`) and **`shops.max-limit-tier`** (`100`): how many shops a player can own without a `stall.limit.<n>` permission, and the highest `stall.limit.<n>` tier checked.
 - **`shops.max-offers`** (`6`): maximum offers per shop (1 to 6, one menu row per offer).
 - **`shops.offer-remove-cooldown-ticks`** (`15`): minimum ticks between the first and second `Q` press when removing an offer in the owner menu (`15` = 0.75s, preventing held-key deletes). Set to `0` for instant confirmation on the second `Q` press while keeping the two-press confirm flow.
-- **`shops.containers.*`**: enable or disable `barrels`, `chests`, `trapped-chests`, `double-chests` and `large-barrels`.
+- **`shops.containers.*`**: enable or disable `barrels`, `chests`, `trapped-chests`, `shulker-boxes`, `double-chests`, `large-barrels` and `large-shulkers`.
 - **`shops.disabled-worlds`**: list of worlds where new shops cannot be created (by world name or dimension id, such as `world`, `world_the_end` or `minecraft:the_end`). Existing shops in those worlds keep working.
+- **`shops.custom-blocks`**: custom block and model mappings from **CraftEngine**, **Nexo**, or **Oraxen** supported as shop blocks. Key is the custom block/model ID (e.g. `market_stall` or `nexo:stall`). Configurable properties per entry include `size` (9, 18, 27, 36, 45, or 54 slots) and `title` (custom title displayed in the stock view).
 - **`protection.*`**: toggles for `explosions`, `hopper-extract` and `hopper-insert`.
 - **`trades.*`**: `buy-cooldown-ticks` (`4`), `notify-owner` (`false`, tells online shop owners in chat when someone buys from their shop) and `menu-refresh-ticks` (`20`).
-- **`tokens.*`**: `max-per-command` (`64`), `consume-in-creative` (`false`) and `glint` (`true`).
+- **`commands.aliases`** (`[]`): list or single string of command aliases for `/stall` (for example `["shop", "market"]` or `"shop"`). `/stall` is always registered alongside your aliases.
+- **`tokens.*`**: `item` (`"paper"`, or e.g. `"player_head"`), `custom-model-data` (`0`), `skull-texture` (`""`, dev 64-bit base64 texture string from minecraft-heads.com, hex texture hash, or texture URL on `PLAYER_HEAD`), `max-per-command` (`64`), `consume-in-creative` (`false`) and `glint` (`true`).
+- **`menu.icons.*`**: customizable item materials for shop menu elements (`empty-cost-slot`, `empty-reward-slot`, `remove-button`, `status-available`, `status-out-of-stock`, `status-cannot-afford`, `status-inventory-full`, `status-shop-full`, `status-incomplete`, `status-unavailable`, `status-new-offer`, `buy-available`, and `buy-unavailable`). Any vanilla item id can be configured; invalid names cleanly fall back to defaults.
 
 ### `lang.yml`
 
@@ -37,9 +42,16 @@ Every chat message, command output, trade failure notice, token name and lore, c
 - Set `prefix` to put a tag in front of every chat message (for example `"&6[Stall] &r"`).
 - Set any chat message to `""` to silence it completely.
 
-## Shop limits
+## Shop limits and max offers
 
-Shop limits are permission tiers, `stall.limit.0` to `stall.limit.100`, plus `stall.limit.unlimited`. The default is 3. See [Commands and permissions](Commands-and-Permissions#shop-limits-with-luckperms) for LuckPerms examples.
+Shop limits are permission tiers, `stall.limit.0` to `stall.limit.100`, plus `stall.limit.unlimited`. The default is 3.
+Maximum offers can also be granted via permission tiers `stall.offers.1` to `stall.offers.6` (default is 6).
+
+Admins can also set per-player overrides directly using:
+- `/stall admin max <limit|offers> <set|add|take> <player> <amount>`
+- `/stall admin max <limit|offers> reset <player>`
+
+Overrides take precedence over permission tiers and persist in `<world>/stall/overrides.json`. When Vault is present on Paper, Stall also cleans up old numbered permission nodes (`stall.limit.<n>` or `stall.offers.<n>`) and sets the new permission tier automatically so player permissions remain in sync across permission plugins.
 
 ## Tokens from removed shops
 
@@ -69,10 +81,12 @@ If a loaded shop's container is gone, or its marker belongs to a different shop,
 
 ```
 <world>/stall/
-  shops/<shop id>.json   one file per shop: its owner, location and offers
-  shops/_broken/         files that couldn't be loaded, moved aside instead of deleted
-  shops/_orphaned/       removed shop records kept for recovery
-  returns.json           tokens waiting for /stall reclaim
+  shops/<shop id>.json       one file per shop: its owner, location and offers
+  shops/_broken/             files that couldn't be loaded, moved aside instead of deleted
+  shops/_orphaned/           removed shop records kept for recovery
+  custom_stock/<shop id>.json stock contents for custom blocks (Nexo/Oraxen/CraftEngine)
+  overrides.json             per-player shop limit and offer overrides from /stall admin max
+  returns.json               tokens waiting for /stall reclaim
 ```
 
 - `returns.json` also remembers which orphaned shop IDs were refunded, even after their tokens were claimed. This prevents a leftover shop file from generating a second refund after a crash.
