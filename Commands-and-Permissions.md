@@ -12,6 +12,9 @@
 | `/stall remove` | Remove the shop you're looking at and give its token back to its owner. | owner or `stall.admin` |
 | `/stall reclaim` | Collect tokens from shops removed while you were offline. | |
 | `/stall preview` | Toggle seeing your own shops the way buyers do. | |
+| `/stall messages` | Turn your purchase and sale messages off, or back on if both are off. | |
+| `/stall messages purchases` | Turn the message after each of your purchases off or back on. | |
+| `/stall messages sales` | Turn the messages about sales from your shops off or back on. | |
 | `/stall admin give <player> [amount]` | Give a player Stall tokens. | `stall.admin` |
 | `/stall admin max <limit\|offers> <set\|add\|take> <player> <amount>` | Set, add to, or take from a player's shop limit or max offers override. | `stall.admin` |
 | `/stall admin max <limit\|offers> reset <player>` | Reset a player's shop limit or max offers override back to defaults/permissions. | `stall.admin` |
@@ -61,7 +64,7 @@ Admins can set, increment, or decrement limits and offer caps without touching p
 /stall admin max offers reset Steve
 ```
 
-Overrides take precedence over permission tiers and persist in `<world>/stall/overrides.json`. When Vault is installed, Stall automatically synchronizes player permissions by unsetting outdated `stall.limit.<n>` / `stall.offers.<n>` nodes and applying the newly calculated tier.
+Overrides take precedence over permission tiers and persist in `overrides.json`, beside `config.yml` (`plugins/Stall/` on Spigot, Paper and Folia; `config/stall/` on Fabric). When Vault is installed, Stall automatically synchronizes player permissions by unsetting outdated `stall.limit.<n>` / `stall.offers.<n>` nodes and applying the newly calculated tier.
 
 To stop tokens being free, take `stall.token` away and hand tokens out with `/stall admin give` instead:
 

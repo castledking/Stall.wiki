@@ -4,6 +4,8 @@
 
 A Stall token is a piece of paper named **Stall Token**. Get one with `/stall token`, or `/stall token <amount>` for up to 64 at once. An operator can also hand them out with `/stall admin give <player> [amount]`.
 
+Right-clicking with a token at air, or at a block that can't become a shop, reminds you what it's for.
+
 ## Make a shop
 
 Right-click a barrel, chest, trapped chest or shulker box with the token. It becomes your shop and the token is used up. In creative mode it isn't used up.
@@ -70,6 +72,10 @@ Item data counts. An enchanted, renamed or damaged item is a different item from
 ## Check it like a buyer
 
 `/stall preview` toggles preview mode: your own shops open the buyer menu, so you can try your offers. Run it again to go back.
+
+## Sale messages
+
+If the server has turned on sale messages (`trades.notify-owner` in `config.yml`), you're told in chat when someone buys from one of your shops while you're online. Run `/stall messages sales` to stop them, and again to get them back. `/stall messages` on its own turns both your sale messages and your purchase confirmations off, or back on.
 
 ## Move or remove a shop
 

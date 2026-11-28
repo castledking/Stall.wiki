@@ -39,8 +39,12 @@ When Stall updates and adds new settings or message keys, its version manager (`
 Every chat message, command output, trade failure notice, token name and lore, container word, and menu title, button and lore line lives in `lang.yml`:
 
 - Use `&` codes (`&a`, `&c`, `&6`, `&7`, `&e`, `&f`, `&l`, `&o`, `&r`) or hex colors (`&#RRGGBB`).
-- Set `prefix` to put a tag in front of every chat message (for example `"&6[Stall] &r"`).
+- Set `prefix` to put a tag in front of every chat message (for example `"&6[Stall] &r"`). A message with several lines gets it on each line.
 - Set any chat message to `""` to silence it completely.
+- Any chat message can be a list instead of one line, to send several lines.
+- `shops.token-hint` is sent when a player right-clicks with a Stall token at air or at a block that can't become a shop, at most once every 3 seconds. By default it's two lines saying what the token is for; set it to `""` to turn it off.
+
+Players can turn off two kinds of message for themselves with `/stall messages`: the confirmation after each of their purchases (`trades.complete`), and the message about a sale from one of their shops (`trades.owner-sold`, only sent when `trades.notify-owner` is `true`). Their choices are kept in `player-settings.json`. Failed trades are always explained.
 
 ## Shop limits and max offers
 
@@ -51,7 +55,7 @@ Admins can also set per-player overrides directly using:
 - `/stall admin max <limit|offers> <set|add|take> <player> <amount>`
 - `/stall admin max <limit|offers> reset <player>`
 
-Overrides take precedence over permission tiers and persist in `<world>/stall/overrides.json`. When Vault is present on Paper, Stall also cleans up old numbered permission nodes (`stall.limit.<n>` or `stall.offers.<n>`) and sets the new permission tier automatically so player permissions remain in sync across permission plugins.
+Overrides take precedence over permission tiers and persist in `overrides.json`, beside `config.yml`. When Vault is present on Paper, Stall also cleans up old numbered permission nodes (`stall.limit.<n>` or `stall.offers.<n>`) and sets the new permission tier automatically so player permissions remain in sync across permission plugins.
 
 ## Tokens from removed shops
 
@@ -85,9 +89,17 @@ If a loaded shop's container is gone, or its marker belongs to a different shop,
   shops/_broken/             files that couldn't be loaded, moved aside instead of deleted
   shops/_orphaned/           removed shop records kept for recovery
   custom_stock/<shop id>.json stock contents for custom blocks (Nexo/Oraxen/CraftEngine)
-  overrides.json             per-player shop limit and offer overrides from /stall admin max
   returns.json               tokens waiting for /stall reclaim
 ```
+
+Beside `config.yml` and `lang.yml` (`plugins/Stall/` on Spigot, Paper, Purpur and Folia; `config/stall/` on Fabric):
+
+```
+  overrides.json             per-player shop limit and offer overrides from /stall admin max
+  player-settings.json       the messages each player turned off with /stall messages
+```
+
+If `player-settings.json` can't be read, Stall moves it aside as `player-settings.json.broken-<time>`, logs a warning and starts with everyone's messages on, rather than overwriting it.
 
 - `returns.json` also remembers which orphaned shop IDs were refunded, even after their tokens were claimed. This prevents a leftover shop file from generating a second refund after a crash.
 - Files are written in the background, and each write replaces the old file in one step, so a crash mid-save never leaves a half-written shop.
