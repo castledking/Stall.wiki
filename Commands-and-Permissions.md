@@ -20,7 +20,7 @@
 | `/stall admin max <limit\|offers> reset <player>` | Reset a player's shop limit or max offers override back to defaults/permissions. | `stall.admin` |
 | `/stall admin reload` | Reload `config.yml` and `lang.yml`. | `stall.admin` |
 
-Custom aliases (such as `/shop` or `/market`) can be configured in `config.yml` under `commands.aliases`. When run through an alias, help and usage text automatically adapt to show the alias used.
+Custom aliases (such as `/shop` or `/market`) can be configured in `config.yml` under `commands.aliases`. When run through an alias, help and usage text automatically adapt to show the alias used. On Fabric 26.4.x, restart the server after changing aliases.
 
 ## Permissions
 
